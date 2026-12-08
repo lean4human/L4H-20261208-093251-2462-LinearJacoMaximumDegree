@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-093251-2462-LinearJacoMaximumDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $J_n(x)$ be the finite linear Jaco graph of order $n$ with defining function $f(x)=x$, viewed as a simple undirected graph. Write $a(n)$ for OEIS A319433 at its actual index $n$.\n\nDoes the singleton satisfy $\\Delta(J_1(x))=a(1)=0$, and does $\\Delta(J_n(x))=\\left\\lfloor\\frac{2(n+2)}{1+\\sqrt{5}}\\right\\rfloor-1$ hold for every $n\\ge 2$? Does $\\Delta(J_n(x))=a(n)$ hold for every $n\\ge 1$, so that $\\mathcal{F}=(J_n(x))_{n\\ge 1}$ realizes the positive-index terms of A319433 with the graph parameter $p(G)=\\Delta(G)$? In particular, for every $m\\ge 1$, the graphs $J_1(x),\\ldots,J_m(x)$ must realize $a(1),\\ldots,a(m)$ in order.",
+          "title": "Kok’s Conjecture 2.2 on the maximum degree of finite linear Jaco graphs",
+          "value": "The maximum vertex degree of a recursively constructed graph is computed by deleting one position in the Zeckendorf expansion of its order."
+        },
+        "zh": {
+          "statement": "设 $J_n(x)$ 是定义函数为 $f(x)=x$、阶数为 $n$ 的有限线性 Jaco 图所对应的无向简单图。记 $a(n)$ 为 OEIS A319433 实际下标 $n$ 处的项。\n\n单点图是否满足 $\\Delta(J_1(x))=a(1)=0$，且每个 $n\\ge 2$ 是否满足 $\\Delta(J_n(x))=\\left\\lfloor\\frac{2(n+2)}{1+\\sqrt{5}}\\right\\rfloor-1$？是否对每个 $n\\ge 1$ 都有 $\\Delta(J_n(x))=a(n)$，从而以 $p(G)=\\Delta(G)$ 为图参数，由 $\\mathcal{F}=(J_n(x))_{n\\ge 1}$ 逐项实现 A319433 的正下标部分？特别地，对每个 $m\\ge 1$，图 $J_1(x),\\ldots,J_m(x)$ 须依次实现 $a(1),\\ldots,a(m)$。",
+          "title": "Kok 猜想 2.2：有限线性 Jaco 图的最大度",
+          "value": "对递推构造的图，可将其阶数写成 Zeckendorf 展开，再通过删去一个数位求出最大顶点度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johan Kok"
+        ],
+        "locator": "§2.2, Conjecture 2.2 on printed p. 4 and the immediately following $p$-graphical clause on p. 5. 第 2.2 节，印刷页第 4 页的猜想 2.2，以及第 5 页紧接的 $p$-图可实现性断言。",
+        "path": "README.md",
+        "prior_credit": "Kok proposed the graph assertion in July 2025. OEIS A319433 was contributed by N. J. A. Sloane and credits the sequence formula to Clark Kimberling with a correction by Harry Altman. Jeffrey Shallit verified the sequence-side formula and Zeckendorf identification in §7 of arXiv:2501.08823v1. Timothée Raso and Johan Kok proved the finite-graph formula for n ≥ 1 in Theorem 4.8 of arXiv:2611.01554v1 and state the A319433 graph-family consequence in §5. Their §6 also credits an independent AI proof posted by Shivan Patel on MathDB. The TrureTuring Lean result supplies the recursive graph, same-index literal deletion, and positive-order family at the cited commit.",
+        "revision": "b462b8c2a815edc1f939bf5ac08f2ab76749a261",
+        "sha256": "78a1e0a3f32f3c6818342b6a9de49289000c486cdbd5759c5224f9cf75493b0e"
+      },
+      "state": "preparing",
+      "target_digest": "6f79433f0397aff75e611fff4676222b5768dfdd9f92bab4ea4bf0f2bcea2263"
+    }
+  }
 }
