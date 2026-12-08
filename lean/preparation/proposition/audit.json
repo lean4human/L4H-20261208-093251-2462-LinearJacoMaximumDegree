@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base right endpoints are r₁=2 and r₂=3, so the result is P₁, P₂ and P₃ at the first three orders. The dummy zero never participates.",
+      "clause": "finite-undirected-graph",
+      "conclusion": "The actual added neighbors at step i are exactly the forward labels through min(n,2i−d_i). Edges from earlier vertices do not depend on n after i enters the carrier, since the earlier decisions are only clipped above n.",
+      "definitions": "When i=k+1, the filtered Finset.range counts earlier positive labels whose right endpoints reach i. The array contains a dummy at zero and one entry per computed positive label. The undirected adjacency uses a symmetric disjunction with strict label inequalities.",
+      "dependencies": "Kok v1 §2(a)–(c), Table 1, and the original a=1 arc rule in arXiv:1404.1714v1 Definition 1.1. Raso–Kok v1 §3 explicitly lists the first three graphs.",
+      "hypotheses": "The finite simple graph uses defining function f(x)=x. Its vertex set is the closed integer interval 1 through n.",
+      "nonvacuity": "Since d_i ≤ i−1, the degree budget remaining at i is at least one and natural subtraction for 2i−d_i agrees with integer subtraction.",
+      "quantifiers": "For every order n, and every construction step with positive label i, earlier labels range from 1 through i−1.",
+      "scope_and_credit": "This is the ordinary undirected graph used by Johan Kok. The older directed graph supplies the construction convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula clause starts at n=2 and the graph family starts at n=1. The A319433(0) entry is outside the positive-order family.",
+      "clause": "singleton",
+      "conclusion": "The maximum degree and a(1) both equal zero.",
+      "definitions": "There is one vertex, label 1, and loopless adjacency. A319433(1) is zero because the Zeckendorf expansion of 1 occupies only position F₂.",
+      "dependencies": "Kok v1 §2.2 and Table 1, A319433 offset and b-file, Mathlib SimpleGraph.maxDegree and Nat.zeckendorf.",
+      "hypotheses": "The order is one and the graph and sequence have the same definitions as at higher orders.",
+      "nonvacuity": "The vertex with label 1 is present and has no neighbors.",
+      "quantifiers": "Explicit order n=1. The positive-order sequence equality also applies at this order.",
+      "scope_and_credit": "Johan Kok explicitly records the singleton before making the conjecture. The family clause restores it at its actual sequence index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the value is 1. For every n ≥ 2 the floor is at least two, so natural subtraction agrees with the source subtraction.",
+      "clause": "golden-floor",
+      "conclusion": "The numeric maximum equals the source floor minus one. Its natural-valued representation agrees with the integer formula.",
+      "definitions": "Mathlib maxDegree is the attained maximum of ordinary finite simple-graph degrees. The division and square root take place in ℝ before the natural floor.",
+      "dependencies": "Kok v1 Conjecture 2.2, Mathlib finite simple graphs and floor conventions. Raso–Kok v1 Theorem 4.8 supplies a subsequent written proof.",
+      "hypotheses": "Only n ≥ 2 is imposed and the denominator 1+√5 is positive.",
+      "nonvacuity": "At each order the graph has n vertices and a finite degree maximum.",
+      "quantifiers": "The formula is quantified over every natural order n ≥ 2, including n = 2. The positive-order sequence clause also covers the singleton separately.",
+      "scope_and_credit": "Johan Kok proposed the formula for the graph. Raso and Kok’s written proof extends the formula to n=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the sole occupied index is removed. At n=2 the F₂ bit is zero and the retained F₃ shifts to F₂, giving a(2)=1.",
+      "clause": "same-index-sequence",
+      "conclusion": "The coded sequence is A319433, so the final equality uses its actual indexed terms.",
+      "definitions": "Nat.zeckendorf records occupied indices from F₂ onward. The filter omits the F₂ position if occupied and the map moves every surviving index down one, regardless of the omitted bit.",
+      "dependencies": "OEIS A319433 (definition, offset, b-file), A014417 (Zeckendorf convention), and Mathlib’s Nat.zeckendorf and Nat.fib. Shallit v1 §7 verifies the floor description of the matching sequence via the Hurt–Sada array.",
+      "hypotheses": "Canonical Zeckendorf weights and the OEIS offset-zero convention are fixed.",
+      "nonvacuity": "The encoding is defined on all natural inputs. The first four OEIS values are 0,0,1,2.",
+      "quantifiers": "The graph alignment covers every natural n ≥ 1, with a(n) using the actual OEIS index.",
+      "scope_and_credit": "A319433 was contributed by N. J. A. Sloane. Clark Kimberling and Harry Altman receive the OEIS floor formula credit. Kok’s conjecture is the assertion about the graph, and the pinned TrureTuring Lean result establishes its exact equality to this literal deletion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first graph realizes a(1)=0. Repeated sequence values can occur at different graph orders. No index shift is made.",
+      "clause": "p-graphical-family",
+      "conclusion": "The given family realizes all positive-index terms in order. The same graphs witness every finite positive prefix under the definition in §1.",
+      "definitions": "The graph selected at index n is J_n(x). The one value p(J_n(x)) is its ordinary maximum degree, which is paired with the corresponding A319433 term.",
+      "dependencies": "Kok v1 §1 and the p-graphical clause on p. 5. Raso–Kok v1 §5 explicitly states the positive-order family consequence.",
+      "hypotheses": "The source’s family and parameter are fixed, and sequence indices start at one for the family.",
+      "nonvacuity": "Each prescribed witness exists as a finite graph with vertex set 1 through n, and the equality applies to every one of them.",
+      "quantifiers": "Every positive order is used. Restricting the same equality to 1 ≤ n ≤ m realizes any prefix length m ≥ 1.",
+      "scope_and_credit": "The p-graphical clause is part of Kok’s Conjecture 2.2. It uses one graph parameter value from each graph. The neighboring conjectures use different uniqueness conditions, cardinalities of maximizing sets or domination quantities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7a963c2ad9b62bf66839570847902d46525c68de0b815d80d7354ce36ac8b8a2",
+  "repository": "lean4human/L4H-20261208-093251-2462-LinearJacoMaximumDegree",
+  "reviewer_operation": "site-review-kypuB2SyRSxhun-m2XnISufx0ldMso5MLwwmp_2FJ7M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The bilingual publication, formal target and frozen manuscript match Kok v1 §§1–2.2 including the singleton boundary, both the universal n≥2 assertions and the positive-order family implication. The motivation’s leftmost-neighbor reduction concerns the same degree formula. The older graph construction and the offset-zero OEIS entry justify the definitions. The formulas and graph-family result of Raso and Kok are later written evidence, and the pinned Lean result proves the same graph formula and literal sequence equality. The original historical conjecture is registered with Johan Kok as proposer in 2025.",
+  "source_digest": "78a1e0a3f32f3c6818342b6a9de49289000c486cdbd5759c5224f9cf75493b0e",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $1\\le i<j\\le n$ place the undirected edge $v_iv_j$ exactly when $j\\le r_i$.",
+      "id": "finite-undirected-graph",
+      "lean_fragment": "endpoints.push (2 * (k + 1) - incoming)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the singleton satisfy $\\Delta(J_1(x))=a(1)=0$",
+      "id": "singleton",
+      "lean_fragment": "(kokJaco 1).maxDegree = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does $\\Delta(J_n(x))=\\left\\lfloor\\frac{2(n+2)}{1+\\sqrt{5}}\\right\\rfloor-1$ hold for every $n\\ge 2$?",
+      "id": "golden-floor",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n    (kokJaco n).maxDegree = ⌊2 * ((n : ℝ) + 2) / (1 + Real.sqrt 5)⌋₊ - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Delete the position of weight $F_2$, even when its bit is zero. Move each surviving occupied index $j\\ge 3$ to $j-1$ and decode in the same weights.",
+      "id": "same-index-sequence",
+      "lean_fragment": "(((Nat.zeckendorf n).filter fun i => 3 ≤ i).map fun i => Nat.fib (i - 1)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\Delta(J_n(x))=a(n)$ hold for every $n\\ge 1$, so that $\\mathcal{F}=(J_n(x))_{n\\ge 1}$ realizes the positive-index terms of A319433 with the graph parameter $p(G)=\\Delta(G)$?",
+      "id": "p-graphical-family",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → (kokJaco n).maxDegree = kokA319433 n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b462b8c2a815edc1f939bf5ac08f2ab76749a261",
+  "reading": {
+    "en": {
+      "contribution": "This conjecture connects the ordinary maximum degree of a finite linear Jaco graph with least-position deletion in the Zeckendorf expansion of its order. The same-index equality gives every positive prefix of A319433 with the specified family.",
+      "credit": "Johan Kok posed the graph assertion in 2025. N. J. A. Sloane contributed A319433. OEIS credits the floor formula to Clark Kimberling with a correction by Harry Altman. Jeffrey Shallit verified the Hurt–Sada h′ floor formula in §7 of arXiv:2501.08823v1 and identified it with the OEIS sequence. Timothée Raso and Johan Kok proved the graph formula in Theorem 4.8 of arXiv:2611.01554v1 and state the graph-family consequence in §5. Their §6 reports an independent AI proof posted by Shivan Patel on MathDB. TrureTuring supplies the pinned Lean proof of the graph and literal deletion identities.",
+      "motivation": "The maximum-degree column of Table 1 suggests a closed formula for all orders. Kok’s motivation describes the maximum via the leftmost neighbor of the last vertex and two incoming-neighbor counts.",
+      "statement": "Let $J_n(x)$ be the finite linear Jaco graph of order $n$ with defining function $f(x)=x$, viewed as a simple undirected graph. Write $a(n)$ for OEIS A319433 at its actual index $n$.\n\nDoes the singleton satisfy $\\Delta(J_1(x))=a(1)=0$, and does $\\Delta(J_n(x))=\\left\\lfloor\\frac{2(n+2)}{1+\\sqrt{5}}\\right\\rfloor-1$ hold for every $n\\ge 2$? Does $\\Delta(J_n(x))=a(n)$ hold for every $n\\ge 1$, so that $\\mathcal{F}=(J_n(x))_{n\\ge 1}$ realizes the positive-index terms of A319433 with the graph parameter $p(G)=\\Delta(G)$? In particular, for every $m\\ge 1$, the graphs $J_1(x),\\ldots,J_m(x)$ must realize $a(1),\\ldots,a(m)$ in order.",
+      "title": "Kok’s Conjecture 2.2 on the maximum degree of finite linear Jaco graphs"
+    },
+    "zh": {
+      "contribution": "猜想将有限线性 Jaco 图的普通最大度与图阶数的 Zeckendorf 最低位删除值联系起来。同下标的等式由指定图族逐项实现 A319433 的每个正下标前缀。",
+      "credit": "Johan Kok 于 2025 年提出图论断言。N. J. A. Sloane 提交 A319433。OEIS 将取整公式归功于 Clark Kimberling，并标注 Harry Altman 的修正。Jeffrey Shallit 在 arXiv:2501.08823v1 第 7 节验证了 Hurt–Sada 数组的 h′ 取整式并将其与该 OEIS 序列对应。Timothée Raso 与 Johan Kok 在 arXiv:2611.01554v1 定理 4.8 证明图论公式，并在第 5 节陈述图族推论。他们在第 6 节记载 Shivan Patel 在 MathDB 发布的一份独立 AI 证明。TrureTuring 的固定 Lean 声明证明图论公式及同下标删位等式。",
+      "motivation": "表 1 的最大度一列提示可对所有阶数给出闭式。原文还用末顶点的最左邻点及两个较小编号邻点的计数描述最大度。",
+      "statement": "设 $J_n(x)$ 是定义函数为 $f(x)=x$、阶数为 $n$ 的有限线性 Jaco 图所对应的无向简单图。记 $a(n)$ 为 OEIS A319433 实际下标 $n$ 处的项。\n\n单点图是否满足 $\\Delta(J_1(x))=a(1)=0$，且每个 $n\\ge 2$ 是否满足 $\\Delta(J_n(x))=\\left\\lfloor\\frac{2(n+2)}{1+\\sqrt{5}}\\right\\rfloor-1$？是否对每个 $n\\ge 1$ 都有 $\\Delta(J_n(x))=a(n)$，从而以 $p(G)=\\Delta(G)$ 为图参数，由 $\\mathcal{F}=(J_n(x))_{n\\ge 1}$ 逐项实现 A319433 的正下标部分？特别地，对每个 $m\\ge 1$，图 $J_1(x),\\ldots,J_m(x)$ 须依次实现 $a(1),\\ldots,a(m)$。",
+      "title": "Kok 猜想 2.2：有限线性 Jaco 图的最大度"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-093251-2462-LinearJacoMaximumDegree",
+  "review_scope": {
+    "boundary_cases": "The singleton gives Δ(J₁)=a(1)=0. Orders 2 and 3 are P₂ and P₃ and give 1 and 2. The OEIS entry a(0)=0 precedes the family. At n ≥ 2 the nonnegative floor expression allows subtraction in ℕ.",
+    "correspondence": {
+      "conclusion": "The singleton degree is zero, each n ≥ 2 has the displayed golden-ratio floor as its degree maximum, and every positive order has maximum degree equal to A319433 at that same index. This realizes each positive finite prefix under p(G)=Δ(G).",
+      "correspondence": "The endpoint array stores prior right endpoints, adjacency uses their finite truncation on Finset.Icc 1 n, and SimpleGraph.maxDegree counts ordinary degree. The natural floor and subtraction equal the source integer expression because the argument is at least one for n ≥ 2. Filtering indices ≥ 3 then summing shifted Fib weights implements the A319433 deletion. The universal equality supplies J_n(x) as the witness graph at each positive index.",
+      "definitions": "Label the vertices from 1 through n. At i count the already incident edges from smaller labels, then add consecutive forward edges until the degree budget i is reached or label n is reached. This gives right endpoint 2i minus the incoming count, cut off at n. The target takes the ordinary maximum over all vertex degrees. A319433 deletes the F₂ position of the canonical Zeckendorf word and lowers each remaining index by one.",
+      "hypotheses": "The defining function is f(x)=x and the graph is finite and undirected. The non-singleton formula assumes only n ≥ 2. The family uses every n ≥ 1.",
+      "reviewer": "site-review-kypuB2SyRSxhun-m2XnISufx0ldMso5MLwwmp_2FJ7M",
+      "scope": "The target covers the entire Conjecture 2.2, including the immediately following positive-order family clause. Sections 2.2–2.3 also ask about repeated maximum-degree values, maximizing vertex sets, and domination. These have distinct graph invariants or quantifiers.",
+      "source_statement": "Johan Kok, arXiv:2507.16500v1 (22 July 2025), §2.2, Conjecture 2.2 on printed p. 4 and its ensuing p-graphical assertion on p. 5. Section 1 defines p-graphical realization and §2 specifies the underlying linear Jaco graph."
+    },
+    "dependencies": "Kok v1 §§1–2 and Table 1 define the graph and parameter realization. OEIS A319433 and A014417 fix position and index conventions. Mathlib supplies finite simple graphs, Zeckendorf expansion, real square root and natural floor.",
+    "domains": "Orders and labels are natural numbers. Finset.Icc 1 n has exactly the positive labels up to n. The floor argument is real and the degrees and sequence values are natural numbers.",
+    "nonvacuity": "The graph and sequence are fixed for each order. For n ≥ 1 the graph carrier contains label 1. Each positive finite prefix uses the corresponding finite graph at every index.",
+    "preparer": "site-publication-b462b8c2a815edc1f939bf5ac08f2ab76749a261",
+    "reviewer": "site-review-kypuB2SyRSxhun-m2XnISufx0ldMso5MLwwmp_2FJ7M",
+    "source_sha256": "78a1e0a3f32f3c6818342b6a9de49289000c486cdbd5759c5224f9cf75493b0e",
+    "target_digest": "6f79433f0397aff75e611fff4676222b5768dfdd9f92bab4ea4bf0f2bcea2263"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johan Kok"
+    ],
+    "locator": "§2.2, Conjecture 2.2 on printed p. 4 and the immediately following $p$-graphical clause on p. 5. 第 2.2 节，印刷页第 4 页的猜想 2.2，以及第 5 页紧接的 $p$-图可实现性断言。",
+    "path": "README.md",
+    "prior_credit": "Kok proposed the graph assertion in July 2025. OEIS A319433 was contributed by N. J. A. Sloane and credits the sequence formula to Clark Kimberling with a correction by Harry Altman. Jeffrey Shallit verified the sequence-side formula and Zeckendorf identification in §7 of arXiv:2501.08823v1. Timothée Raso and Johan Kok proved the finite-graph formula for n ≥ 1 in Theorem 4.8 of arXiv:2611.01554v1 and state the A319433 graph-family consequence in §5. Their §6 also credits an independent AI proof posted by Shivan Patel on MathDB. The TrureTuring Lean result supplies the recursive graph, same-index literal deletion, and positive-order family at the cited commit.",
+    "revision": "b462b8c2a815edc1f939bf5ac08f2ab76749a261",
+    "sha256": "78a1e0a3f32f3c6818342b6a9de49289000c486cdbd5759c5224f9cf75493b0e"
+  },
+  "source_digest": "78a1e0a3f32f3c6818342b6a9de49289000c486cdbd5759c5224f9cf75493b0e",
+  "sources": {
+    "README.md": {
+      "sha256": "78a1e0a3f32f3c6818342b6a9de49289000c486cdbd5759c5224f9cf75493b0e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Data.Nat.Fib.Zeckendorf\nimport Mathlib.Analysis.Real.Sqrt\n\n/-- Right endpoints of the forward edges, with a dummy entry at index zero. -/\ndef kokJacoEndpoints : ℕ → Array ℕ\n  | 0 => Array.singleton 0\n  | k + 1 =>\n      let endpoints := kokJacoEndpoints k\n      let incoming := ((Finset.range (k + 1)).filter fun i =>\n        1 ≤ i ∧ k + 1 ≤ endpoints[i]!).card\n      endpoints.push (2 * (k + 1) - incoming)\n\ndef kokJacoRight (i : ℕ) : ℕ :=\n  (kokJacoEndpoints i).back!\n\ndef kokJacoAdj (i j : ℕ) : Prop :=\n  (i < j ∧ j ≤ kokJacoRight i) ∨ (j < i ∧ i ≤ kokJacoRight j)\n\nabbrev KokJacoVertex (n : ℕ) := ↑(Finset.Icc 1 n)\n\n/-- The underlying undirected Jaco graph restricted to vertices 1 through n. -/\ndef kokJaco (n : ℕ) : SimpleGraph (KokJacoVertex n) where\n  Adj u v := kokJacoAdj u.1 v.1\n  symm := ⟨by\n    intro u v h\n    exact h.elim Or.inr Or.inl⟩\n  loopless := ⟨by\n    intro v h\n    rcases h with h | h <;> exact (Nat.lt_irrefl v.1) h.1⟩\n\ninstance kokJacoDecidableAdj (n : ℕ) : DecidableRel (kokJaco n).Adj := by\n  intro u v\n  change Decidable (kokJacoAdj u.1 v.1)\n  unfold kokJacoAdj\n  infer_instance\n\n/-- A319433 at index n. Delete the position of F₂ and shift surviving indices down. -/\ndef kokA319433 (n : ℕ) : ℕ :=\n  (((Nat.zeckendorf n).filter fun i => 3 ≤ i).map fun i => Nat.fib (i - 1)).sum\n\ndef wishpool_target_prop : Prop :=\n  (kokJaco 1).maxDegree = 0 ∧\n  (∀ n : ℕ, 2 ≤ n →\n    (kokJaco n).maxDegree = ⌊2 * ((n : ℝ) + 2) / (1 + Real.sqrt 5)⌋₊ - 1) ∧\n  (∀ n : ℕ, 1 ≤ n → (kokJaco n).maxDegree = kokA319433 n)\n",
+    "state": "preparing",
+    "target_digest": "6f79433f0397aff75e611fff4676222b5768dfdd9f92bab4ea4bf0f2bcea2263"
+  },
+  "target_id": "proposition"
+}
