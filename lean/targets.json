@@ -24,6 +24,30 @@
           "value": "对递推构造的图，可将其阶数写成 Zeckendorf 展开，再通过删去一个数位求出最大顶点度。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton gives Δ(J₁)=a(1)=0. Orders 2 and 3 are P₂ and P₃ and give 1 and 2. The OEIS entry a(0)=0 precedes the family. At n ≥ 2 the nonnegative floor expression allows subtraction in ℕ.",
+        "correspondence": {
+          "conclusion": "The singleton degree is zero, each n ≥ 2 has the displayed golden-ratio floor as its degree maximum, and every positive order has maximum degree equal to A319433 at that same index. This realizes each positive finite prefix under p(G)=Δ(G).",
+          "correspondence": "The endpoint array stores prior right endpoints, adjacency uses their finite truncation on Finset.Icc 1 n, and SimpleGraph.maxDegree counts ordinary degree. The natural floor and subtraction equal the source integer expression because the argument is at least one for n ≥ 2. Filtering indices ≥ 3 then summing shifted Fib weights implements the A319433 deletion. The universal equality supplies J_n(x) as the witness graph at each positive index.",
+          "definitions": "Label the vertices from 1 through n. At i count the already incident edges from smaller labels, then add consecutive forward edges until the degree budget i is reached or label n is reached. This gives right endpoint 2i minus the incoming count, cut off at n. The target takes the ordinary maximum over all vertex degrees. A319433 deletes the F₂ position of the canonical Zeckendorf word and lowers each remaining index by one.",
+          "hypotheses": "The defining function is f(x)=x and the graph is finite and undirected. The non-singleton formula assumes only n ≥ 2. The family uses every n ≥ 1.",
+          "reviewer": "site-review-kypuB2SyRSxhun-m2XnISufx0ldMso5MLwwmp_2FJ7M",
+          "scope": "The target covers the entire Conjecture 2.2, including the immediately following positive-order family clause. Sections 2.2–2.3 also ask about repeated maximum-degree values, maximizing vertex sets, and domination. These have distinct graph invariants or quantifiers.",
+          "source_statement": "Johan Kok, arXiv:2507.16500v1 (22 July 2025), §2.2, Conjecture 2.2 on printed p. 4 and its ensuing p-graphical assertion on p. 5. Section 1 defines p-graphical realization and §2 specifies the underlying linear Jaco graph."
+        },
+        "dependencies": "Kok v1 §§1–2 and Table 1 define the graph and parameter realization. OEIS A319433 and A014417 fix position and index conventions. Mathlib supplies finite simple graphs, Zeckendorf expansion, real square root and natural floor.",
+        "domains": "Orders and labels are natural numbers. Finset.Icc 1 n has exactly the positive labels up to n. The floor argument is real and the degrees and sequence values are natural numbers.",
+        "evidence": {
+          "audit_sha256": "52cbdefaad0aa7daa0ed6fc29194fc79225c0a0a99b9f80d0a546666eedb4e98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7a963c2ad9b62bf66839570847902d46525c68de0b815d80d7354ce36ac8b8a2"
+        },
+        "nonvacuity": "The graph and sequence are fixed for each order. For n ≥ 1 the graph carrier contains label 1. Each positive finite prefix uses the corresponding finite graph at every index.",
+        "preparer": "site-publication-b462b8c2a815edc1f939bf5ac08f2ab76749a261",
+        "reviewer": "site-review-kypuB2SyRSxhun-m2XnISufx0ldMso5MLwwmp_2FJ7M",
+        "source_sha256": "78a1e0a3f32f3c6818342b6a9de49289000c486cdbd5759c5224f9cf75493b0e",
+        "target_digest": "6f79433f0397aff75e611fff4676222b5768dfdd9f92bab4ea4bf0f2bcea2263"
+      },
       "source": {
         "authors": [
           "Johan Kok"
@@ -34,7 +58,7 @@
         "revision": "b462b8c2a815edc1f939bf5ac08f2ab76749a261",
         "sha256": "78a1e0a3f32f3c6818342b6a9de49289000c486cdbd5759c5224f9cf75493b0e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f79433f0397aff75e611fff4676222b5768dfdd9f92bab4ea4bf0f2bcea2263"
     }
   }
